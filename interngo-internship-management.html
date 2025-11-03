@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interngo - Find Your Perfect Internship</title>
+    <meta name="description" content="Interngo - Modern internship management platform connecting students with opportunities">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563eb",
+                        secondary: "#64748b",
+                        accent: "#0ea5e9",
+                        light: "#f8fafc",
+                        dark: "#1e293b"
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        .gradient-bg {
+            background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-briefcase text-primary text-2xl"></i>
+                    <span class="text-xl font-bold text-dark">Interngo</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-dark hover:text-primary font-medium transition-colors" onclick="navigateTo('home')">Home</a>
+                    <a href="#" class="text-dark hover:text-primary font-medium transition-colors" onclick="navigateTo('about')">About</a>
+                    <a href="#" class="text-dark hover:text-primary font-medium transition-colors" onclick="navigateTo('contact')">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-dark hover:text-primary font-medium transition-colors" onclick="navigateTo('login')">
+                        <i class="fas fa-sign-in-alt mr-1"></i>Login
+                    </a>
+                    <a href="#" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium" onclick="navigateTo('register')">
+                        <i class="fas fa-user-plus mr-1"></i>Register
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden text-dark" id="mobileMenuButton">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div class="md:hidden hidden mt-4 space-y-4" id="mobileMenu">
+                <a href="#" class="block text-dark hover:text-primary font-medium" onclick="navigateTo('home')">Home</a>
+                <a href="#" class="block text-dark hover:text-primary font-medium" onclick="navigateTo('about')">About</a>
+                <a href="#" class="block text-dark hover:text-primary font-medium" onclick="navigateTo('contact')">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="mainContent">
+        <!-- Home Page (Default) -->
+        <section id="home" class="page active">
+            <!-- Hero Section -->
+            <div class="gradient-bg text-white">
+                <div class="container mx-auto px-4 py-16">
+                    <div class="max-w-3xl mx-auto text-center">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-6">Find Your Perfect Internship</h1>
+                        <p class="text-xl mb-8 opacity-90">Connect with top companies and kickstart your career with Interngo</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors" onclick="navigateTo('register')">
+                            <i class="fas fa-rocket mr-2"></i>Get Started
+                            </button>
+                            <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors" onclick="navigateTo('about')">
+                            <i class="fas fa-info-circle mr-2"></i>Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="container mx-auto px-4 py-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-dark mb-4">Why Choose Interngo?</h2>
