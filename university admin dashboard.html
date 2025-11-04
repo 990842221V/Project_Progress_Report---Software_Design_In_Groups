@@ -1,0 +1,210 @@
+# Writing an HTML file that replicates the dashboard design shown in the uploaded image.
+html = r"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interngo - Profile Dashboard</title>
+  <style>
+    :root{
+      --nav-bg:#0f2133;
+      --accent:#ffbf59;
+      --primary:#0b3b66;
+      --card-bg:#f7f9fb;
+      --muted:#6b7280;
+      --pill-bg:#e6f2ff;
+      --shadow: 0 6px 20px rgba(11,59,102,0.12);
+      --radius:14px;
+      --gap:20px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#f6f9fb 0%, #ffffff 100%);
+      color:#0b2540;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+    }
+
+    /* Top nav */
+    .topbar{
+      background:var(--nav-bg);
+      color:white;
+      padding:14px 24px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      box-shadow:var(--shadow);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      font-size:20px;
+    }
+    .brand .logo{
+      width:40px; height:40px; border-radius:8px; background:linear-gradient(135deg,#126fbf,#33a1ff); display:flex; align-items:center; justify-content:center; color:white; font-weight:700;
+    }
+    .nav-links{margin-left:24px; display:flex; gap:18px; align-items:center; flex:1;}
+    .nav-links a{color:rgba(255,255,255,0.9); text-decoration:none; font-size:15px; opacity:.95}
+    .top-actions{display:flex; gap:14px; align-items:center}
+    .notif{position:relative}
+    .notif .count{position:absolute; right:-8px; top:-6px; background:#ff5a5f; color:white; border-radius:50%; padding:4px 7px; font-size:12px}
+    /* Main container */
+    .container{margin-top:18px}
+    .profile-header{
+      background:linear-gradient(180deg,#ffffff,#f3f7fb);
+      border-radius:12px;
+      padding:22px;
+      display:flex;
+      gap:22px;
+      align-items:center;
+      box-shadow:var(--shadow);
+    }
+    .avatar{
+      width:96px; height:96px; border-radius:50%; background:linear-gradient(180deg,#ffdca8,#fff1e0); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:40px; color:var(--nav-bg); border:6px solid #fff;
+      box-shadow:0 6px 18px rgba(11,59,102,0.08);
+    }
+    .profile-info{flex:1}
+    .profile-info h2{margin:0; font-size:20px}
+    .profile-info p{margin:6px 0;color:var(--muted)}
+
+    .upload-btn{background:var(--pill-bg); border:0; padding:10px 14px; border-radius:12px; color:var(--primary); font-weight:600; cursor:pointer}
+
+    /* Cards grid */
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap); margin-top:18px;}
+    .card{background:linear-gradient(180deg,#ffffff,#fbfdff); border-radius:12px; padding:16px; box-shadow:var(--shadow); min-height:96px; position:relative}
+    .card h3{margin:0 0 10px 0; font-size:16px; color:var(--primary)}
+    .small{font-size:14px; color:var(--muted)}
+
+    /* Right column list card */
+    .list-card{padding:12px; max-height:320px; overflow:auto}
+    .list-item{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed #eef3f7}
+    .badge{background:#e8f6ff; padding:6px 10px; border-radius:999px; font-weight:600; font-size:13px; color:var(--primary)}
+
+    /* progress and footer */
+    .footer-bar{margin-top:20px; background:var(--card-bg); padding:18px; border-radius:12px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:space-between}
+    .progress{height:10px; background:#e6eef9; border-radius:999px; overflow:hidden; width:320px}
+    .progress > i{display:block; height:100%; background:linear-gradient(90deg,#2b9cff,#126fbf); width:85%}
+
+    .save-btn{background:#0b92ff; color:white; border:0; padding:12px 20px; border-radius:999px; font-weight:700; cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:720px){
+      body{padding:12px}
+      .nav-links{display:none}
+      .grid{grid-template-columns:1fr; gap:12px}
+      .profile-header{flex-direction:column; align-items:flex-start}
+      .topbar{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo">I</div>Interngo</div>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Find Internships</a>
+      <a href="#">My Prows</a>
+      <a href="#">Profile</a>
+      <a href="#">Settings</a>
+    </nav>
+    <div class="top-actions">
+      <div class="notif" title="Notifications">🔔<span class="count">3</span></div>
+      <div style="display:flex; align-items:center; gap:8px">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect rx='8' width='36' height='36' fill='%23ffffff' stroke='%230f2133' /></svg>" style="border-radius:8px" alt="profile">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="profile-header" role="banner">
+      <div class="avatar">SK</div>
+      <div class="profile-info">
+        <h2>Sarah K.</h2>
+        <p class="small">University Name · Course: Resume_Came · Year</p>
+        <div style="margin-top:8px"><button class="upload-btn">Upload Image</button></div>
+      </div>
+      <div style="width:260px; text-align:right">
+        <div style="font-weight:700; color:var(--primary)">Complete Profile</div>
+        <div class="small" style="margin-top:6px">85% Complete</div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="profile sections">
+      <div class="card">
+        <h3>Resume/CV</h3>
+        <div class="small">Upload_Resume_V2.pdf</div>
+        <div style="position:absolute; right:16px; bottom:16px"><button class="upload-btn">Now</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Skills <span style="float:right; font-size:14px; color:var(--muted)">★</span></h3>
+        <div style="margin-top:8px">
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <span class="badge">Python</span>
+            <span class="badge">SQL</span>
+            <span class="badge">Figma</span>
+          </div>
+        </div>
+        <div style="position:absolute; right:16px; bottom:16px"><button class="upload-btn">Add Skill</button></div>
+      </div>
+
+      <div class="card list-card">
+        <h3>Education</h3>
+        <div class="list-item"><div><strong>Data Analyst Intern</strong><div class="small">Global Review</div></div><div class="small">Oct 20.5</div></div>
+        <div class="list-item"><div><strong>Global Analytics</strong><div class="small">Yen York, NY</div></div><div class="badge">Interview Stalled</div></div>
+        <div class="list-item"><div><strong>Marketing Intern</strong><div class="small">Creative Minds</div></div><div class="badge">Interview Scheduled</div></div>
+        <div class="list-item"><div><strong>Product Design</strong><div class="small">Future Tech</div></div><div class="small">Rejected</div></div>
+      </div>
+
+      <div class="card">
+        <h3>Education</h3>
+        <div class="small">University Name</div>
+        <div style="margin-top:10px" class="small">Innovate Solutions & Remote · Figma, HTML</div>
+        <div style="position:absolute; right:16px; bottom:16px"><button class="upload-btn">Add Education</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Work Experience</h3>
+        <div class="small">University Name · Software Intern</div>
+        <div style="margin-top:8px" class="small">Eata Arnagert · Projects & more</div>
+      </div>
+
+      <div class="card list-card">
+        <h3>Recent Registrations</h3>
+        <div class="list-item"><div><strong>John Doe</strong><div class="small">BSc Computer Science</div></div><div class="small">2 days ago</div></div>
+        <div class="list-item"><div><strong>Mary P.</strong><div class="small">Marketing</div></div><div class="small">4 days ago</div></div>
+        <div class="list-item"><div><strong>Alex R.</strong><div class="small">Design</div></div><div class="small">1 week ago</div></div>
+      </div>
+    </section>
+
+    <section class="footer-bar" aria-label="profile completion">
+      <div style="display:flex; align-items:center; gap:18px">
+        <div style="font-weight:700">Complete Profile</div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <div class="small">85% Complete</div>
+      </div>
+      <div>
+        <button class="save-btn">Save Changes</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+"""
+
+# Write to file
+file_path = "/mnt/data/interngo_dashboard.html"
+with open(file_path, "w", encoding="utf-8") as f:
+    f.write(html)
+
+file_path
+
