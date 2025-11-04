@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternGo – Multi‑Role Dashboards</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* --- from your base --- */
+    .gradient-bg { background: linear-gradient(135deg, #0077b5 0%, #00a0dc 100%); }
+    .input-focus:focus { box-shadow: 0 0 0 2px rgba(0,119,181,0.3); }
+    .transition-all { transition: all 0.3s ease; }
+    @keyframes rainbow-sweep { 0% {background-position:-200% center;} 100% {background-position:200% center;} }
+    .glow-text{background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:rainbow-sweep 4s linear infinite}
+    .glow-button{position:relative;z-index:0;border-radius:9999px;padding:.5rem 1rem;background-color:#0077b5;color:#fff;font-weight:500;overflow:hidden;transition:all .3s ease}
+    .glow-button span{position:relative;z-index:1}
+    .glow-button::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(90deg,gold,#ffd70088,gold,#ffd70088,gold);background-size:200% 100%;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude;pointer-events:none;z-index:0;animation:glow-edge 2.5s linear infinite}
+    @keyframes glow-edge{0%{background-position:0% 0%}100%{background-position:200% 0%}}
+
+    /* compact scrollbar for data panes */
+    .thin-scrollbar::-webkit-scrollbar { height: 8px; width: 8px; }
+    .thin-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .thin-scrollbar:hover::-webkit-scrollbar-thumb { background:#94a3b8; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Topbar -->
+  <header class="gradient-bg text-white shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fas fa-briefcase text-2xl"></i>
+        <div class="font-semibold tracking-wide">InternGo</div>
+        <span class="hidden sm:inline-block text-white/80">•</span>
+        <span class="hidden sm:inline-block glow-text font-semibold">Career Network</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="darkToggle" class="glow-button text-sm"><span><i class="fa-solid fa-moon me-1"></i><span class="hidden sm:inline">Theme</span></span></button>
+        <div class="relative">
+          <button id="roleBtn" class="glow-button text-sm"><span><i class="fa-solid fa-user-gear me-1"></i><span id="roleLabel">Student</span></span></button>
+          <div id="roleMenu" class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-lg shadow-xl hidden overflow-hidden">
+            <button class="w-full text-left px-4 py-2 hover:bg-gray-100" data-role="Student">Student</button>
+            <button class="w-full text-left px-4 py-2 hover:bg-gray-100" data-role="Supervisor">Academic Supervisor</button>
+            <button class="w-full text-left px-4 py-2 hover:bg-gray-100" data-role="HR">Company HR</button>
+            <button class="w-full text-left px-4 py-2 hover:bg-gray-100" data-role="Admin">Admin</button>
+          </div>
+        </div>
+        <button class="hidden sm:inline-flex glow-button text-sm" onclick="openAuth('login')"><span>Sign in</span></button>
+        <button class="hidden sm:inline-flex glow-button text-sm" onclick="openAuth('signup')"><span>Join</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shell layout with sidebar -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- Sidebar -->
+      <aside class="lg:col-span-3 xl:col-span-2 bg-white rounded-2xl shadow p-4 h-max sticky top-4">
+        <div class="text-xs uppercase tracking-wider text-gray-500 mb-2">Navigation</div>
+        <nav class="space-y-1" id="sidebarNav">
+          <button class="navlink" data-view="studentView"><i class="fa-solid fa-graduation-cap w-5"></i> Student Dashboard</button>
+          <button class="navlink" data-view="supervisorView"><i class="fa-solid fa-user-tie w-5"></i> Supervisor Dashboard</button>
+          <button class="navlink" data-view="hrView"><i class="fa-solid fa-building w-5"></i> Company HR Dashboard</button>
+          <button class="navlink" data-view="chatView"><i class="fa-solid fa-comments w-5"></i> Chat</button>
+          <button class="navlink" data-view="messagesView"><i class="fa-solid fa-inbox w-5"></i> Messages</button>
+          <button class="navlink" data-view="statusView"><i class="fa-solid fa-list-check w-5"></i> Status Tracking</button>
+          <button class="navlink" data-view="adminView"><i class="fa-solid fa-shield-halved w-5"></i> Admin Panel</button>
+        </nav>
+        <hr class="my-4">
+        <div class="text-xs uppercase tracking-wider text-gray-500 mb-2">Quick Actions</div>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <button class="quick btn" onclick="openNewPost()"><i class="fa-solid fa-bullhorn me-1"></i>Post Role</button>
+          <button class="quick btn" onclick="openMeeting()"><i class="fa-solid fa-calendar-check me-1"></i>Meeting</button>
+          <button class="quick btn" onclick="openUpload()"><i class="fa-solid fa-upload me-1"></i>Upload CV</button>
+          <button class="quick btn" onclick="openCompose()"><i class="fa-solid fa-pen-to-square me-1"></i>Compose</button>
+        </div>
+      </aside>
+
+      <!-- Main content views -->
+      <main class="lg:col-span-9 xl:col-span-10 space-y-6">
+        <!-- Student Dashboard -->
+        <section id="studentView" class="view">
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-white rounded-2xl shadow p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold">My Applications</h2>
+                <div>
+                  <input id="appSearch" class="border rounded-lg px-3 py-1 text-sm input-focus" placeholder="Search roles, company…" oninput="filterTable('appsTable', this.value)" />
+                </div>
+              </div>
+              <div class="overflow-auto thin-scrollbar">
+                <table class="w-full text-sm" id="appsTable">
+                  <thead class="text-left text-gray-500">
+                    <tr>
+                      <th class="py-2">Role</th>
+                      <th class="py-2">Company</th>
+                      <th class="py-2">Applied</th>
+                      <th class="py-2">Status</th>
+                      <th class="py-2">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="appsBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow p-6">
+              <h3 class="font-semibold mb-3">Upcoming</h3>
+              <ul id="upcomingList" class="space-y-3"></ul>
+              <hr class="my-4">
+              <h3 class="font-semibold mb-3">Recommendations</h3>
+              <div id="recoList" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Academic Supervisor Dashboard -->
+        <section id="supervisorView" class="view hidden">
+          <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold">Assigned Students</h2>
+                <input class="border rounded-lg px-3 py-1 text-sm input-focus" placeholder="Filter by name…" oninput="filterTable('studTable', this.value)" />
+              </div>
+              <div class="overflow-auto thin-scrollbar">
+                <table class="w-full text-sm" id="studTable">
+                  <thead class="text-left text-gray-500">
+                    <tr>
+                      <th class="py-2">Student</th>
+                      <th class="py-2">Program</th>
+                      <th class="py-2">Company</th>
+                      <th class="py-2">Stage</th>
+                      <th class="py-2">Report</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow p-6 space-y-4">
+              <h3 class="font-semibold">Approve Requests</h3>
+              <div id="approveQueue" class="space-y-3"></div>
+              <hr>
+              <h3 class="font-semibold">Schedule Meeting</h3>
+              <form onsubmit="event.preventDefault(); toast('Meeting scheduled!'); this.reset();" class="space-y-3">
+                <input type="text" class="w-full border rounded-lg px-3 py-2 input-focus" placeholder="Topic" required>
+                <input type="datetime-local" class="w-full border rounded-lg px-3 py-2 input-focus" required>
+                <select class="w-full border rounded-lg px-3 py-2 input-focus" required>
+                  <option>With: Student</option>
+                  <option>With: HR</option>
+                </select>
+                <button class="glow-button w-full"><span>Create</span></button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Company HR Dashboard -->
+        <section id="hrView" class="view hidden">
+          <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold">Applicants</h2>
+                <div class="flex gap-2">
+                  <select class="border rounded-lg px-2 py-1 text-sm" onchange="filterStatus(this.value)">
+                    <option value="">All Statuses</option>
+                    <option>Screening</option>
+                    <option>Interview</option>
+                    <option>Offer</option>
+                    <option>Rejected</option>
+                  </select>
+                  <input class="border rounded-lg px-3 py-1 text-sm input-focus" placeholder="Search name or role…" oninput="filterTable('hrTable', this.value)">
+                </div>
+              </div>
+              <div class="overflow-auto thin-scrollbar">
+                <table class="w-full text-sm" id="hrTable">
+                  <thead class="text-left text-gray-500">
+                    <tr>
+                      <th class="py-2">Candidate</th>
+                      <th class="py-2">Role</th>
+                      <th class="py-2">Stage</th>
+                      <th class="py-2">Updated</th>
+                      <th class="py-2">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hrBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow p-6 space-y-4">
+              <h3 class="font-semibold">Post New Internship</h3>
+              <form onsubmit="event.preventDefault(); toast('Posted new internship.'); this.reset();" class="space-y-3">
+                <input class="w-full border rounded-lg px-3 py-2 input-focus" placeholder="Title" required>
+                <input class="w-full border rounded-lg px-3 py-2 input-focus" placeholder="Location" required>
+                <textarea class="w-full border rounded-lg px-3 py-2 input-focus" rows="3" placeholder="Description" required></textarea>
+                <button class="glow-button w-full"><span>Publish</span></button>
+              </form>
+              <hr>
+              <h3 class="font-semibold">Interview Slots</h3>
+              <button class="quick btn w-full" onclick="toast('Slot added!')"><i class="fa-solid fa-plus me-1"></i>Add Slot</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chatting Interface -->
+        <section id="chatView" class="view hidden">
+          <div class="grid lg:grid-cols-3 gap-6 h-[70vh]">
+            <div class="bg-white rounded-2xl shadow p-4 thin-scrollbar overflow-auto">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-semibold">Conversations</h3>
+                <button class="quick btn" onclick="newConversation()"><i class="fa-solid fa-plus"></i></button>
+              </div>
+              <ul id="chatThreads" class="space-y-2"></ul>
+            </div>
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow flex flex-col">
+              <div class="border-b p-3 flex items-center justify-between">
+                <div class="font-semibold" id="chatWith">Select a thread</div>
+                <div class="text-sm text-gray-500" id="typing"></div>
+              </div>
+              <div id="chatWindow" class="flex-1 p-4 thin-scrollbar overflow-auto space-y-3" aria-live="polite"></div>
+              <form id="chatForm" class="p-3 border-t flex gap-2" onsubmit="sendMessage(event)">
+                <input id="chatInput" class="flex-1 border rounded-lg px-3 py-2 input-focus" placeholder="Write a message…" autocomplete="off"/>
+                <label class="quick btn cursor-pointer"><i class="fa-solid fa-paperclip"></i><input type="file" class="hidden" onchange="attachFile(event)"></label>
+                <button class="glow-button"><span>Send</span></button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Message Interface (Unified Inbox) -->
+        <section id="messagesView" class="view hidden">
+          <div class="bg-white rounded-2xl shadow p-4">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <h2 class="text-xl font-semibold">Inbox</h2>
+              <span class="text-sm text-gray-500">(All notifications & system messages)</span>
+              <div class="ms-auto flex gap-2">
+                <button class="quick btn" onclick="bulkRead()"><i class="fa-solid fa-eye me-1"></i>Mark Read</button>
+                <button class="quick btn" onclick="bulkArchive()"><i class="fa-solid fa-box-archive me-1"></i>Archive</button>
+              </div>
+            </div>
+            <div class="overflow-auto thin-scrollbar">
+              <table class="w-full text-sm" id="msgTable">
+                <thead class="text-left text-gray-500">
+                  <tr>
+                    <th class="py-2"><input type="checkbox" onclick="toggleAll(this, 'msgChk')" aria-label="Select all"></th>
+                    <th class="py-2">From</th>
+                    <th class="py-2">Subject</th>
+                    <th class="py-2">Received</th>
+                    <th class="py-2">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="msgBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Status Tracking (Kanban-like) -->
+        <section id="statusView" class="view hidden">
+          <div class="grid md:grid-cols-5 gap-4">
+            <template id="cardTpl">
+              <div class="card bg-white rounded-xl shadow p-3 space-y-2">
+                <div class="font-medium"></div>
+                <div class="text-xs text-gray-500"></div>
+                <div class="flex items-center justify-between">
+                  <span class="badge text-xs px-2 py-0.5 rounded-full"></span>
+                  <select class="text-xs border rounded px-1 py-0.5" onchange="moveCard(this)"></select>
+                </div>
+              </div>
+            </template>
+            <div class="col border rounded-2xl bg-gray-50 p-3" data-col="Applied">
+              <h3 class="font-semibold mb-2">Applied</h3>
+              <div class="space-y-2" id="col-Applied"></div>
+            </div>
+            <div class="col border rounded-2xl bg-gray-50 p-3" data-col="Screening">
+              <h3 class="font-semibold mb-2">Screening</h3>
+              <div class="space-y-2" id="col-Screening"></div>
+            </div>
+            <div class="col border rounded-2xl bg-gray-50 p-3" data-col="Interview">
+              <h3 class="font-semibold mb-2">Interview</h3>
+              <div class="space-y-2" id="col-Interview"></div>
+            </div>
+            <div class="col border rounded-2xl bg-gray-50 p-3" data-col="Offer">
+              <h3 class="font-semibold mb-2">Offer</h3>
+              <div class="space-y-2" id="col-Offer"></div>
+            </div>
+            <div class="col border rounded-2xl bg-gray-50 p-3" data-col="Hired/Rejected">
+              <h3 class="font-semibold mb-2">Hired / Rejected</h3>
+              <div class="space-y-2" id="col-Hired/Rejected"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="adminView" class="view hidden">
+          <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold">User Management</h2>
+                <div class="flex gap-2">
+                  <input class="border rounded-lg px-3 py-1 text-sm input-focus" placeholder="Search users…" oninput="filterTable('userTable', this.value)">
+                  <button class="quick btn" onclick="openInvite()"><i class="fa-solid fa-user-plus me-1"></i>Invite</button>
+                </div>
+              </div>
+              <div class="overflow-auto thin-scrollbar">
+                <table class="w-full text-sm" id="userTable">
+                  <thead class="text-left text-gray-500">
+                    <tr>
+                      <th class="py-2">Name</th>
+                      <th class="py-2">Role</th>
+                      <th class="py-2">Status</th>
+                      <th class="py-2">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="userBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow p-6 space-y-4">
+              <h3 class="font-semibold">System Metrics</h3>
+              <ul class="text-sm space-y-2" id="metricList"></ul>
+              <hr>
+              <h3 class="font-semibold">Moderation Queue</h3>
+              <div id="modQueue" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Simple auth modal (from base) -->
+  <dialog id="authDialog" class="p-0 rounded-xl w-full max-w-md">
+    <form method="dialog" class="bg-white rounded-xl shadow">
+      <div class="flex justify-between items-center p-3 border-b">
+        <div class="font-semibold" id="authTitle">Sign in</div>
+        <button class="px-3 py-1 text-gray-500 hover:text-gray-700" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 space-y-3">
+        <input class="w-full border rounded-lg px-3 py-2 input-focus" placeholder="Email" required>
+        <input type="password" class="w-full border rounded-lg px-3 py-2 input-focus" placeholder="Password" required>
+        <button class="glow-button w-full"><span>Continue</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-2 rounded-full hidden"></div>
+
+  <script>
+    // --- helpers ---
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    function toast(msg){ const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); setTimeout(()=> el.classList.add('hidden'), 1800); }
+    function openAuth(mode){ $('#authTitle').textContent = mode === 'signup' ? 'Create account' : 'Sign in'; $('#authDialog').showModal(); }
+
+    // --- theme toggle ---
+    const darkToggle = document.getElementById('darkToggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if(localStorage.theme === 'dark' || (!('theme' in localStorage) && prefersDark)){
+      document.documentElement.classList.add('dark');
+    }
+    darkToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    });
+
+    // --- navigation ---
+    $$('#sidebarNav .navlink').forEach(btn=>{
+      btn.classList.add('w-full','text-left','px-3','py-2','rounded-lg','hover:bg-blue-50','text-sm','flex','items-center','gap-2');
+      btn.addEventListener('click',()=> switchView(btn.dataset.view));
+    });
+
+    function switchView(id){ $$('.view').forEach(v=> v.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); $$('#sidebarNav .navlink').forEach(b=> b.classList.toggle('bg-blue-50', b.dataset.view===id)); }
+
+    // --- role switching ---
+    const roleBtn = document.getElementById('roleBtn');
+    const roleMenu = document.getElementById('roleMenu');
+    const roleLabel = document.getElementById('roleLabel');
+    roleBtn.addEventListener('click',()=> roleMenu.classList.toggle('hidden'));
+    roleMenu.addEventListener('click', (e)=>{
+      if(e.target.dataset.role){
+        const role = e.target.dataset.role;
+        roleLabel.textContent = role === 'Supervisor' ? 'Academic Supervisor' : role;
+        localStorage.role = role;
+        roleMenu.classList.add('hidden');
+        if(role==='Student') switchView('studentView');
+        if(role==='Supervisor') switchView('supervisorView');
+        if(role==='HR') switchView('hrView');
+        if(role==='Admin') switchView('adminView');
+      }
+    });
+    document.addEventListener('click', (e)=>{ if(!roleBtn.contains(e.target)) roleMenu.classList.add('hidden'); });
+
+    // --- mock data ---
+    const applications = [
+      { role:'Frontend Intern', company:'TechNova', applied:'2025-09-12', status:'Screening' },
+      { role:'Data Analyst Intern', company:'InsightIQ', applied:'2025-09-25', status:'Interview' },
+      { role:'ML Intern', company:'DeepVision', applied:'2025-10-03', status:'Offer' },
+      { role:'Product Intern', company:'Craftly', applied:'2025-10-18', status:'Rejected' },
+    ];
+    const upcoming = [
+      { when:'2025-11-06 10:00', what:'Interview – InsightIQ' },
+      { when:'2025-11-08 15:30', what:'Mentor 1:1 – Prof. Lee' },
+    ];
+    const recos = [
+      { title:'Backend Intern', company:'CloudForge', location:'Remote' },
+      { title:'UX Research Intern', company:'BrightLab', location:'Colombo' },
+    ];
+    const students = [
+      { name:'A. Silva', program:'BSc CS', company:'TechNova', stage:'Screening' },
+      { name:'D. Perera', program:'BSc IT', company:'InsightIQ', stage:'Interview' },
+      { name:'K. Fernando', program:'BEng', company:'DeepVision', stage:'Offer' },
+    ];
+    const approvals = [
+      { id:1, text:'Timesheet – A. Silva (Week 42)' },
+      { id:2, text:'Offer letter acceptance – K. Fernando' },
+    ];
+    const applicants = [
+      { name:'N. Jay', role:'Frontend Intern', stage:'Screening', updated:'2d' },
+      { name:'M. Ran', role:'Data Intern', stage:'Interview', updated:'1d' },
+      { name:'S. Kum', role:'UX Intern', stage:'Offer', updated:'3h' },
+      { name:'T. Sen', role:'QA Intern', stage:'Rejected', updated:'6h' },
+    ];
+    const inbox = [
+      { id:1, from:'System', subject:'Password changed', at:'10:14', read:false },
+      { id:2, from:'TechNova HR', subject:'Interview confirmation', at:'09:50', read:false },
+      { id:3, from:'Prof. Lee', subject:'Weekly check‑in', at:'Yesterday', read:true },
+    ];
+    const users = [
+      { name:'Keshara R.', role:'Student', status:'Active' },
+      { name:'Prof. Lee', role:'Supervisor', status:'Active' },
+      { name:'R. Gomez', role:'HR', status:'Suspended' },
+      { name:'Admin Bot', role:'Admin', status:'Active' },
+    ];
+    const metrics = [
+      ['Active users', '1,248'],
+      ['Open positions', '94'],
+      ['Avg. time‑to‑hire', '22 days'],
+      ['Reports pending', '7'],
+    ];
+    const moderation = [ 'Profile flag – user #928', 'Post review – internship #1123', 'Abuse report – chat #771' ];
+
+    // --- populate Student view ---
+    function badge(text){
+      const colors = { Screening:'bg-amber-100 text-amber-700', Interview:'bg-blue-100 text-blue-700', Offer:'bg-emerald-100 text-emerald-700', Rejected:'bg-rose-100 text-rose-700', Applied:'bg-gray-100 text-gray-700' };
+      return `<span class="px-2 py-0.5 rounded-full text-xs ${colors[text]||'bg-gray-100 text-gray-700'}">${text}</span>`;
+    }
+    function drawApps(){
+      const tbody = document.getElementById('appsBody');
+      tbody.innerHTML = applications.map(a=>`
+        <tr class="border-t">
+          <td class="py-2">${a.role}</td>
+          <td class="py-2">${a.company}</td>
+          <td class="py-2">${a.applied}</td>
+          <td class="py-2">${badge(a.status)}</td>
+          <td class="py-2"><button class="quick btn" onclick="track('${a.role}')">Track</button></td>
+        </tr>`).join('');
+    }
+    function drawUpcoming(){
+      $('#upcomingList').innerHTML = upcoming.map(u=>`<li class="flex items-start gap-3"><i class="fa-regular fa-calendar mt-1 text-blue-600"></i><div><div class="text-sm font-medium">${u.what}</div><div class="text-xs text-gray-500">${u.when}</div></div></li>`).join('');
+    }
+    function drawRecos(){
+      $('#recoList').innerHTML = recos.map(r=>`<div class="border rounded-lg p-3"><div class="font-medium">${r.title}</div><div class="text-sm text-gray-500">${r.company} • ${r.location}</div><button class="mt-2 quick btn" onclick="toast('Saved to bookmarks')">Save</button></div>`).join('');
+    }
+
+    // --- supervisor view ---
+    function drawStudents(){
+      const tbody = $('#studBody');
+      tbody.innerHTML = students.map(s=>`
+        <tr class="border-t">
+          <td class="py-2">${s.name}</td>
+          <td class="py-2">${s.program}</td>
+          <td class="py-2">${s.company}</td>
+          <td class="py-2">${badge(s.stage)}</td>
+          <td class="py-2"><button class="quick btn" onclick="toast('Requested progress report from ${s.name}')">Request</button></td>
+        </tr>`).join('');
+    }
+    function drawApprovals(){
+      const box = $('#approveQueue');
+      box.innerHTML = approvals.map(a=>`<div class="border rounded-lg p-3 flex items-center justify-between"><div class="text-sm">${a.text}</div><div class="flex gap-2"><button class="quick btn" onclick="approve(${a.id})">Approve</button><button class="quick btn" onclick="reject(${a.id})">Reject</button></div></div>`).join('');
+    }
+    function approve(id){ toast('Approved #' + id); }
+    function reject(id){ toast('Rejected #' + id); }
+
+    // --- HR view ---
+    function drawApplicants(){
+      $('#hrBody').innerHTML = applicants.map(p=>`
+        <tr class="border-t">
+          <td class="py-2">${p.name}</td>
+          <td class="py-2">${p.role}</td>
+          <td class="py-2">${badge(p.stage)}</td>
+          <td class="py-2">${p.updated}</td>
+          <td class="py-2"><button class="quick btn" onclick="toast('Opened ${p.name}\'s profile')">Open</button></td>
+        </tr>`).join('');
+    }
+
+    // --- messages ---
+    function drawInbox(){
+      $('#msgBody').innerHTML = inbox.map(m=>`
+        <tr class="border-t ${m.read?'' :'bg-blue-50'}">
+          <td class="py-2"><input class="msgChk" type="checkbox" aria-label="Select message ${m.id}"></td>
+          <td class="py-2">${m.from}</td>
+          <td class="py-2">${m.subject}</td>
+          <td class="py-2">${m.at}</td>
+          <td class="py-2"><button class="quick btn" onclick="toast('Opened message #${m.id}')">Open</button></td>
+        </tr>`).join('');
+    }
+    function toggleAll(master, cls){ $$('.'+cls).forEach(c=> c.checked = master.checked); }
+    function bulkRead(){ inbox.forEach(m=> m.read=true); drawInbox(); toast('Marked as read'); }
+    function bulkArchive(){ toast('Archived selected'); }
+
+    // --- status tracking ---
+    const board = [
+      { title:'Frontend Intern @ TechNova', company:'TechNova', col:'Applied' },
+      { title:'Data Intern @ InsightIQ', company:'InsightIQ', col:'Screening' },
+      { title:'ML Intern @ DeepVision', company:'DeepVision', col:'Interview' },
+      { title:'UX Intern @ BrightLab', company:'BrightLab', col:'Offer' },
+      { title:'QA Intern @ Craftly', company:'Craftly', col:'Hired/Rejected' },
+    ];
+    function drawBoard(){
+      const cols = ['Applied','Screening','Interview','Offer','Hired/Rejected'];
+      cols.forEach(c=>{ const pane = document.getElementById('col-' + c); pane.innerHTML=''; });
+      const tpl = document.getElementById('cardTpl').content;
+      board.forEach(item=>{
+        const card = tpl.cloneNode(true);
+        card.querySelector('.font-medium').textContent = item.title;
+        card.querySelector('.text-xs').textContent = item.company;
+        const b = card.querySelector('.badge'); b.textContent = item.col; b.className = 'badge text-xs px-2 py-0.5 rounded-full ' + (item.col==='Offer'?'bg-emerald-100 text-emerald-700':item.col==='Interview'?'bg-blue-100 text-blue-700':item.col==='Screening'?'bg-amber-100 text-amber-700':item.col==='Applied'?'bg-gray-100 text-gray-700':'bg-rose-100 text-rose-700');
+        const sel = card.querySelector('select');
+        ['Applied','Screening','Interview','Offer','Hired/Rejected'].forEach(col=>{
+          const opt = document.createElement('option'); opt.text = 'Move to ' + col; opt.value = col; sel.add(opt);
+        });
+        sel.value = item.col; sel.dataset.title = item.title;
+        document.getElementById('col-' + item.col).appendChild(card);
+      });
+    }
+    function moveCard(sel){ const title = sel.dataset.title; const it = board.find(x=> x.title===title); it.col = sel.value; drawBoard(); toast('Moved card'); }
+    function track(role){ switchView('statusView'); toast('Tracking: ' + role); }
+
+    // --- chat ---
+    const threads = [
+      { id:1, name:'TechNova HR', last:'See you on Thursday!', unread:2, msgs:[ ['hr','Hi, thanks for applying!'], ['me','Thanks for the update.'], ['hr','See you on Thursday!'] ] },
+      { id:2, name:'Prof. Lee', last:'Share your weekly report.', unread:0, msgs:[ ['prof','Please share weekly report.'], ['me','Will do!'] ] },
+    ];
+    let activeThread = null;
+    function drawThreads(){
+      const ul = $('#chatThreads');
+      ul.innerHTML = threads.map(t=>`
+        <li>
+          <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-blue-50 flex items-center justify-between" onclick="openThread(${t.id})">
+            <span class="font-medium">${t.name}</span>
+            ${t.unread?`<span class='text-xs bg-blue-600 text-white rounded-full px-2'>${t.unread}</span>`:''}
+          </button>
+        </li>`).join('');
+    }
+    function openThread(id){
+      activeThread = threads.find(t=> t.id===id);
+      $('#chatWith').textContent = activeThread.name;
+      activeThread.unread = 0; drawThreads();
+      const win = $('#chatWindow'); win.innerHTML = '';
+      activeThread.msgs.forEach(([who, text])=> addBubble(who, text));
+    }
+    function addBubble(who, text){
+      const win = $('#chatWindow');
+      const row = document.createElement('div');
+      const isMe = who==='me';
+      row.className = 'flex ' + (isMe?'justify-end':'justify-start');
+      const bubble = document.createElement('div');
+      bubble.className = 'max-w-[75%] rounded-2xl px-4 py-2 ' + (isMe?'bg-blue-600 text-white':'bg-gray-100');
+      bubble.textContent = text; row.appendChild(bubble); win.appendChild(row); win.scrollTop = win.scrollHeight;
+    }
+    function sendMessage(e){ e.preventDefault(); const inp = $('#chatInput'); const text = inp.value.trim(); if(!text || !activeThread) return; addBubble('me', text); activeThread.msgs.push(['me', text]); inp.value=''; simulateTyping(); }
+    function simulateTyping(){ const t = $('#typing'); t.textContent = activeThread.name + ' is typing…'; setTimeout(()=>{ t.textContent=''; addBubble('hr','Got it!'); activeThread.msgs.push(['hr','Got it!']); }, 900); }
+    function newConversation(){ const id = Math.max(...threads.map(t=>t.id))+1; threads.push({ id, name:'New Thread', last:'', unread:0, msgs:[] }); drawThreads(); openThread(id); }
+    function attachFile(e){ if(!activeThread) return; const f = e.target.files[0]; if(!f) return; addBubble('me', '📎 ' + f.name); toast('Attached ' + f.name); e.target.value=''; }
+
+    // --- HR helpers ---
+    function filterStatus(stage){
+      const rows = $$('#hrBody tr'); rows.forEach(r=>{ const s = r.children[2].innerText.trim(); r.classList.toggle('hidden', stage && s.indexOf(stage)===-1); });
+    }
+
+    // --- generic filter for tables ---
+    function filterTable(tableId, q){
+      q = (q||'').toLowerCase();
+      $$('#'+tableId+' tbody tr').forEach(tr=>{
+        const text = tr.innerText.toLowerCase(); tr.classList.toggle('hidden', !text.includes(q));
+      });
+    }
+
+    // --- quick actions placeholders ---
+    function openNewPost(){ switchView('hrView'); toast('Open: Post new internship'); }
+    function openMeeting(){ switchView('supervisorView'); toast('Open: Schedule meeting'); }
+    function openUpload(){ switchView('studentView'); toast('Open: Upload CV'); }
+    function openCompose(){ switchView('messagesView'); toast('Open: Compose message'); }
+    function openInvite(){ toast('Invite dialog would appear'); }
+
+    // --- admin panel fill ---
+    function drawUsers(){
+      $('#userBody').innerHTML = users.map(u=>`
+        <tr class="border-t">
+          <td class="py-2">${u.name}</td>
+          <td class="py-2">${u.role}</td>
+          <td class="py-2">${u.status}</td>
+          <td class="py-2 space-x-2">
+            <button class="quick btn" onclick="toast('Edited ${u.name}')">Edit</button>
+            <button class="quick btn" onclick="toast('Reset password for ${u.name}')">Reset PW</button>
+          </td>
+        </tr>`).join('');
+    }
+    function drawMetrics(){ $('#metricList').innerHTML = metrics.map(([k,v])=>`<li class="flex justify-between"><span>${k}</span><span class="font-semibold">${v}</span></li>`).join(''); }
+    function drawModeration(){ $('#modQueue').innerHTML = moderation.map(m=>`<div class="border rounded-lg p-3 flex items-center justify-between"><div class="text-sm">${m}</div><button class="quick btn" onclick="toast('Resolved')">Resolve</button></div>`).join(''); }
+
+    // --- buttons style helpers ---
+    $$('.quick.btn').forEach(()=>{}); // placeholder to keep Tailwind classes
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // hydrate quick buttons (utility style)
+      document.querySelectorAll('.quick.btn').forEach(b=> b.classList.add('px-3','py-1.5','rounded-lg','bg-gray-100','hover:bg-gray-200','text-sm'));
+      drawApps(); drawUpcoming(); drawRecos();
+      drawStudents(); drawApprovals();
+      drawApplicants();
+      drawInbox();
+      drawBoard();
+      drawThreads();
+      drawUsers(); drawMetrics(); drawModeration();
+      // set default view by stored role
+      const saved = localStorage.role || 'Student';
+      roleLabel.textContent = saved === 'Supervisor' ? 'Academic Supervisor' : saved;
+      if(saved==='Student') switchView('studentView');
+      if(saved==='Supervisor') switchView('supervisorView');
+      if(saved==='HR') switchView('hrView');
+      if(saved==='Admin') switchView('adminView');
+    });
+  </script>
+</body>
+</html>
