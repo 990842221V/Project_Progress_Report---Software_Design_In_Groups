@@ -1,0 +1,96 @@
+/* =========================================
+   1. GLOBAL RESET (Fixes the white space)
+   ========================================= */
+:root {
+  /* Overrides common default constraints */
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+
+/* Ensures the React root div also takes full space */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* =========================================
+   2. MAIN LAYOUT (Centers the Login Form)
+   ========================================= */
+.gradient-bg {
+  /* The gradient background */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  /* CRITICAL: Forces full screen coverage */
+  min-height: 100vh;
+  width: 100vw;
+  
+  /* Flexbox Centering */
+  display: flex;
+  justify-content: center; /* Center Horizontal */
+  align-items: center;     /* Center Vertical */
+  
+  /* Prevents white borders */
+  position: fixed; 
+  top: 0;
+  left: 0;
+  margin: 0;
+}
+
+/* =========================================
+   3. COMPONENT STYLES
+   ========================================= */
+.role-card {
+  transition: all 0.3s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.role-card.selected {
+  border-color: #667eea;
+  background-color: rgba(102, 126, 234, 0.05);
+}
+
+.input-focus:focus {
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* =========================================
+   4. ANIMATIONS
+   ========================================= */
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
