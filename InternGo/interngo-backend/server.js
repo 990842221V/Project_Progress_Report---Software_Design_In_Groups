@@ -117,7 +117,7 @@ const PORT = process.env.PORT || 5000;
 sequelize.authenticate()
   .then(() => {
     console.log('✅ MySQL Database Connected Successfully!');
-    return sequelize.sync({ alter: true });
+    return sequelize.sync();
   })
   .then(() => {
     console.log('✅ Database Tables Synced with Relationships!');
