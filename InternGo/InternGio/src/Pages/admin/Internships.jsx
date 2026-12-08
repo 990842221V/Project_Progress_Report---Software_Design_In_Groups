@@ -18,7 +18,7 @@ const Internships = () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/admin/internships', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/admin/internships', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -34,7 +34,7 @@ const Internships = () => {
   const handleToggle = async (id) => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/internships/${id}/toggle`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/internships/${id}/toggle`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -52,7 +52,7 @@ const Internships = () => {
     if (!window.confirm(`Delete "${job.title}" at ${job.companyName}?`)) return;
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/internships/${job.id}`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/internships/${job.id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

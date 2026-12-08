@@ -23,7 +23,7 @@ const DailyLogs = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const res = await fetch('http://localhost:5000/api/daily-logs/student', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/daily-logs/student', {
         headers: { Authorization: `Bearer ${token}` }
       });
 

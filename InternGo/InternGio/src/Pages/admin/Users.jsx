@@ -25,7 +25,7 @@ const Users = () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/admin/users', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/admin/users', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -50,7 +50,7 @@ const Users = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/students/${studentId}/approval`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/students/${studentId}/approval`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -84,7 +84,7 @@ const Users = () => {
     if (!window.confirm(`Remove student "${student.fullName}" (${student.email}) and all associated data?`)) return;
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/users/${student.id}`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/users/${student.id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

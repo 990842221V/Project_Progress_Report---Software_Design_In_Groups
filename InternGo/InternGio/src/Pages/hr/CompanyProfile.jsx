@@ -34,7 +34,7 @@ const CompanyProfile = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch('http://localhost:5000/api/hr/company-profile', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/hr/company-profile', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -69,7 +69,7 @@ const CompanyProfile = () => {
       const formData = new FormData();
       formData.append('logo', file);
 
-      const response = await fetch('http://localhost:5000/api/hr/company-profile/upload', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/hr/company-profile/upload', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -98,7 +98,7 @@ const CompanyProfile = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch('http://localhost:5000/api/hr/company-profile', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/hr/company-profile', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

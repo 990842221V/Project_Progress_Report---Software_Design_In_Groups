@@ -30,7 +30,7 @@ const CreateInternship = () => {
       try {
         const token = localStorage.getItem('token');
         if (isEditMode) {
-          const res = await fetch(`http://localhost:5000/api/internships/${id}`, {
+          const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/internships/${id}`, {
             headers: token ? { Authorization: `Bearer ${token}` } : {}
           });
           if (!res.ok) throw new Error('Failed to load internship');
@@ -62,7 +62,7 @@ const CreateInternship = () => {
             isActive: job.isActive !== false
           });
         } else if (token) {
-          const res = await fetch('http://localhost:5000/api/hr/company-profile', {
+          const res = await fetch('https://interngo-backend-70jc.onrender.com/api/hr/company-profile', {
             headers: { Authorization: `Bearer ${token}` }
           });
           if (res.ok) {
@@ -122,8 +122,8 @@ const CreateInternship = () => {
       };
 
       const url = isEditMode
-        ? `http://localhost:5000/api/internships/${id}`
-        : 'http://localhost:5000/api/internships';
+        ? `https://interngo-backend-70jc.onrender.com/api/internships/${id}`
+        : 'https://interngo-backend-70jc.onrender.com/api/internships';
       const method = isEditMode ? 'PUT' : 'POST';
 
       const response = await fetch(url, {

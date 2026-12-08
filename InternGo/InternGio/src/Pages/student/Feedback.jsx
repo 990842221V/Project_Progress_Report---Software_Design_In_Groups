@@ -37,7 +37,7 @@ const Feedback = () => {
       if (!token) return;
 
       // 1. Fetch Applications (to populate the dropdown)
-      const appsResponse = await fetch('http://localhost:5000/api/applications/student', {
+      const appsResponse = await fetch('https://interngo-backend-70jc.onrender.com/api/applications/student', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       
@@ -57,7 +57,7 @@ const Feedback = () => {
       }
 
       // 2. Fetch History
-      const historyResponse = await fetch('http://localhost:5000/api/feedback/student', {
+      const historyResponse = await fetch('https://interngo-backend-70jc.onrender.com/api/feedback/student', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -105,7 +105,7 @@ const Feedback = () => {
         tags: [category]
       };
 
-      const response = await fetch('http://localhost:5000/api/feedback', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/feedback', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

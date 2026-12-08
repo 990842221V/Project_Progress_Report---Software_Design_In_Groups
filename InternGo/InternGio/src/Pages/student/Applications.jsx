@@ -19,7 +19,7 @@ const Applications = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch('http://localhost:5000/api/applications/student', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/applications/student', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -64,7 +64,7 @@ const Applications = () => {
     if (!window.confirm('Withdraw this pending application?')) return;
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/applications/${appId}`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/applications/${appId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

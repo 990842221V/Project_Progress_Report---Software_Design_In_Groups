@@ -38,14 +38,14 @@ const InternshipSearch = () => {
       const token = localStorage.getItem('token');
 
       const [jobsRes, savedRes, profileRes] = await Promise.all([
-        fetch('http://localhost:5000/api/internships'),
+        fetch('https://interngo-backend-70jc.onrender.com/api/internships'),
         token
-          ? fetch('http://localhost:5000/api/internships/saved', {
+          ? fetch('https://interngo-backend-70jc.onrender.com/api/internships/saved', {
               headers: { Authorization: `Bearer ${token}` }
             })
           : Promise.resolve(null),
         token
-          ? fetch('http://localhost:5000/api/profile', {
+          ? fetch('https://interngo-backend-70jc.onrender.com/api/profile', {
               headers: { Authorization: `Bearer ${token}` }
             })
           : Promise.resolve(null)
@@ -78,7 +78,7 @@ const InternshipSearch = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const res = await fetch(`http://localhost:5000/api/internships/${internshipId}/save`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/internships/${internshipId}/save`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -93,7 +93,7 @@ const InternshipSearch = () => {
         return next;
       });
 
-      const savedRes = await fetch('http://localhost:5000/api/internships/saved', {
+      const savedRes = await fetch('https://interngo-backend-70jc.onrender.com/api/internships/saved', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (savedRes.ok) {

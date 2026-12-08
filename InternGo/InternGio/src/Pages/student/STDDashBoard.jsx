@@ -36,7 +36,7 @@ const STDDashBoard = () => {
       setStudentName(storedUser.fullName || "Student");
 
       // 2. Fetch All Applications (for stats & list)
-      const appResponse = await fetch('http://localhost:5000/api/applications/student', {
+      const appResponse = await fetch('https://interngo-backend-70jc.onrender.com/api/applications/student', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -67,7 +67,7 @@ const STDDashBoard = () => {
       setRecentApplications(formattedApps);
 
       // 4. Fetch Internships (for deadlines)
-      const internResponse = await fetch('http://localhost:5000/api/internships');
+      const internResponse = await fetch('https://interngo-backend-70jc.onrender.com/api/internships');
       if (internResponse.ok) {
         const jobs = await internResponse.json();
         const today = new Date();

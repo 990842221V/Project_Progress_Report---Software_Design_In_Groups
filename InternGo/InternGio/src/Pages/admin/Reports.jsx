@@ -18,10 +18,10 @@ const Reports = () => {
       setLoading(true);
       const token = localStorage.getItem('token');
       const [statsRes, appsRes] = await Promise.all([
-        fetch('http://localhost:5000/api/admin/stats', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/admin/stats', {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch('http://localhost:5000/api/admin/applications', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/admin/applications', {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);

@@ -176,7 +176,7 @@ exports.uploadDocument = async (req, res) => {
       return res.status(400).json({ error: 'No file uploaded' });
     }
 
-    const fileUrl = `http://localhost:5000/uploads/${req.file.filename}`;
+    const fileUrl = `https://interngo-backend-70jc.onrender.com/uploads/${req.file.filename}`;
 
     const newDoc = await StudentDocument.create({
       studentId: req.user.id,
@@ -258,7 +258,7 @@ exports.uploadAvatar = async (req, res) => {
       return res.status(400).json({ error: 'No image uploaded' });
     }
 
-    const fileUrl = `http://localhost:5000/uploads/${req.file.filename}`;
+    const fileUrl = `https://interngo-backend-70jc.onrender.com/uploads/${req.file.filename}`;
 
     let profile = await StudentProfile.findOne({ where: { userId: req.user.id } });
 

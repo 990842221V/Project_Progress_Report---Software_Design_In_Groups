@@ -26,7 +26,7 @@ const StudentSidebar = ({ isCollapsed, onNavigate }) => {
           let avatarUrl = null;
 
           if (token) {
-            const res = await fetch('http://localhost:5000/api/profile', {
+            const res = await fetch('https://interngo-backend-70jc.onrender.com/api/profile', {
               headers: { Authorization: `Bearer ${token}` }
             });
             if (res.ok) {

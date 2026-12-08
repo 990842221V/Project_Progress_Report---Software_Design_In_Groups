@@ -30,7 +30,7 @@ const Applications = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch('http://localhost:5000/api/applications/hr', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/applications/hr', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -111,7 +111,7 @@ const Applications = () => {
       if (newStatus === 'rejected') dbStatus = 'Rejected';
 
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/applications/${appId}/status`, {
+      const response = await fetch(`https://interngo-backend-70jc.onrender.com/api/applications/${appId}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

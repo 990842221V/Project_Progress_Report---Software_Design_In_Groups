@@ -27,7 +27,7 @@ const StudentDetails = () => {
       setLoading(true);
       setError('');
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/students/${id}`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/students/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const json = await res.json();
@@ -62,7 +62,7 @@ const StudentDetails = () => {
     try {
       setSavingApproval(true);
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/students/${id}/approval`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/students/${id}/approval`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -91,7 +91,7 @@ const StudentDetails = () => {
   const handleVerifyDoc = async (docId, status) => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/documents/${docId}/verify`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/documents/${docId}/verify`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -122,7 +122,7 @@ const StudentDetails = () => {
     try {
       setSavingLogId(logId);
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/daily-logs/admin/${logId}/feedback`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/daily-logs/admin/${logId}/feedback`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

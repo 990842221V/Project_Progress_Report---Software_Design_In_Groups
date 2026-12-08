@@ -28,7 +28,7 @@ const Feedback = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch('http://localhost:5000/api/feedback/hr', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/feedback/hr', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -72,7 +72,7 @@ const Feedback = () => {
     try {
       const token = localStorage.getItem('token');
 
-      const response = await fetch(`http://localhost:5000/api/feedback/${selectedFeedback.id}/respond`, {
+      const response = await fetch(`https://interngo-backend-70jc.onrender.com/api/feedback/${selectedFeedback.id}/respond`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -105,7 +105,7 @@ const Feedback = () => {
   const handleStatusChange = async (feedbackId, newStatus) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/feedback/${feedbackId}/status`, {
+      const response = await fetch(`https://interngo-backend-70jc.onrender.com/api/feedback/${feedbackId}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

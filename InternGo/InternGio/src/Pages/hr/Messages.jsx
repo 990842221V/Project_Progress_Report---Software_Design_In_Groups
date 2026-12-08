@@ -48,7 +48,7 @@ const Messages = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch('http://localhost:5000/api/messages/contacts', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/messages/contacts', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -60,7 +60,7 @@ const Messages = () => {
         if (location.state?.contactInfo) {
           list = [location.state.contactInfo, ...list];
         } else {
-          const infoRes = await fetch(`http://localhost:5000/api/messages/contact/${passedId}`, {
+          const infoRes = await fetch(`https://interngo-backend-70jc.onrender.com/api/messages/contact/${passedId}`, {
             headers: { Authorization: `Bearer ${token}` }
           });
           if (infoRes.ok) {
@@ -87,7 +87,7 @@ const Messages = () => {
   const fetchMessages = async (otherUserId) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/messages/${otherUserId}`, {
+      const response = await fetch(`https://interngo-backend-70jc.onrender.com/api/messages/${otherUserId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -110,7 +110,7 @@ const Messages = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/messages/send', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/messages/send', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

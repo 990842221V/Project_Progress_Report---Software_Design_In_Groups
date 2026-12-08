@@ -21,7 +21,7 @@ const Dashboard = () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/admin/stats', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/admin/stats', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {

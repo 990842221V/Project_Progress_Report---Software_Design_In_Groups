@@ -21,7 +21,7 @@ const Verifications = () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/admin/documents', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/admin/documents', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -43,7 +43,7 @@ const Verifications = () => {
   const handleVerify = async (docId, status) => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/documents/${docId}/verify`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/documents/${docId}/verify`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

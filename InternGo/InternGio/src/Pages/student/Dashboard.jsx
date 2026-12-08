@@ -42,10 +42,10 @@ const Dashboard = () => {
       }
 
       const [appResponse, jobsResponse] = await Promise.all([
-        fetch('http://localhost:5000/api/applications/student', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/applications/student', {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch('http://localhost:5000/api/internships', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/internships', {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);

@@ -31,7 +31,7 @@ const Settings = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch('http://localhost:5000/api/settings', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/settings', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -52,7 +52,7 @@ const Settings = () => {
       const token = localStorage.getItem('token');
       if (!token) return alert('You must be logged in.');
 
-      const response = await fetch('http://localhost:5000/api/settings', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/settings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -84,7 +84,7 @@ const Settings = () => {
       const token = localStorage.getItem('token');
       if (!token) throw new Error('No user logged in');
 
-      const response = await fetch('http://localhost:5000/api/auth/change-password', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/auth/change-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -115,7 +115,7 @@ const Settings = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/settings/delete-account', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/settings/delete-account', {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

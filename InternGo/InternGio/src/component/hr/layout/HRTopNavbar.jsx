@@ -30,9 +30,9 @@ const HRTopNavbar = ({ pageTitle = 'Dashboard', toggleSidebar }) => {
 
           if (token) {
             const [companyRes, notifRes, msgRes] = await Promise.all([
-              fetch('http://localhost:5000/api/hr/company-profile', { headers: { Authorization: `Bearer ${token}` } }),
-              fetch('http://localhost:5000/api/notifications', { headers: { Authorization: `Bearer ${token}` } }),
-              fetch('http://localhost:5000/api/messages/unread-summary', { headers: { Authorization: `Bearer ${token}` } })
+              fetch('https://interngo-backend-70jc.onrender.com/api/hr/company-profile', { headers: { Authorization: `Bearer ${token}` } }),
+              fetch('https://interngo-backend-70jc.onrender.com/api/notifications', { headers: { Authorization: `Bearer ${token}` } }),
+              fetch('https://interngo-backend-70jc.onrender.com/api/messages/unread-summary', { headers: { Authorization: `Bearer ${token}` } })
             ]);
 
             if (companyRes.ok) {
@@ -70,7 +70,7 @@ const HRTopNavbar = ({ pageTitle = 'Dashboard', toggleSidebar }) => {
     try {
       const token = localStorage.getItem('token');
       if (!notif.isRead && token) {
-        await fetch(`http://localhost:5000/api/notifications/${notif.id}/read`, {
+        await fetch(`https://interngo-backend-70jc.onrender.com/api/notifications/${notif.id}/read`, {
           method: 'PUT',
           headers: { Authorization: `Bearer ${token}` }
         });
@@ -88,7 +88,7 @@ const HRTopNavbar = ({ pageTitle = 'Dashboard', toggleSidebar }) => {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-      await fetch('http://localhost:5000/api/notifications/read-all', {
+      await fetch('https://interngo-backend-70jc.onrender.com/api/notifications/read-all', {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });

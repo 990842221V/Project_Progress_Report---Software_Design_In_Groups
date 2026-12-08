@@ -44,10 +44,10 @@ const DailyLogs = () => {
       if (!token) return;
 
       const [internsRes, logsRes] = await Promise.all([
-        fetch('http://localhost:5000/api/daily-logs/hr/interns', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/daily-logs/hr/interns', {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch('http://localhost:5000/api/daily-logs/hr', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/daily-logs/hr', {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);
@@ -98,8 +98,8 @@ const DailyLogs = () => {
       setSubmitting(true);
       const token = localStorage.getItem('token');
       const url = editingLogId
-        ? `http://localhost:5000/api/daily-logs/hr/${editingLogId}`
-        : 'http://localhost:5000/api/daily-logs/hr';
+        ? `https://interngo-backend-70jc.onrender.com/api/daily-logs/hr/${editingLogId}`
+        : 'https://interngo-backend-70jc.onrender.com/api/daily-logs/hr';
       const method = editingLogId ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
@@ -141,7 +141,7 @@ const DailyLogs = () => {
     if (!window.confirm('Delete this daily log record?')) return;
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/daily-logs/hr/${logId}`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/daily-logs/hr/${logId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

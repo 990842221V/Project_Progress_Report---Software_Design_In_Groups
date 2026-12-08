@@ -31,7 +31,7 @@ const InternshipDetails = () => {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-      const res = await fetch('http://localhost:5000/api/profile', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/profile', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -44,7 +44,7 @@ const InternshipDetails = () => {
 
   const fetchJobDetails = async () => {
     try {
-      const response = await fetch(`http://localhost:5000/api/internships/${id}`);
+      const response = await fetch(`https://interngo-backend-70jc.onrender.com/api/internships/${id}`);
       if (!response.ok) throw new Error('Job not found');
       const data = await response.json();
       setJob(data);
@@ -60,7 +60,7 @@ const InternshipDetails = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch(`http://localhost:5000/api/applications/check/${id}`, {
+      const response = await fetch(`https://interngo-backend-70jc.onrender.com/api/applications/check/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await response.json();
@@ -74,7 +74,7 @@ const InternshipDetails = () => {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-      const res = await fetch('http://localhost:5000/api/internships/saved', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/internships/saved', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -90,7 +90,7 @@ const InternshipDetails = () => {
     try {
       const token = localStorage.getItem('token');
       if (!token) return alert('Please login to save internships.');
-      const res = await fetch(`http://localhost:5000/api/internships/${id}/save`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/internships/${id}/save`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -109,7 +109,7 @@ const InternshipDetails = () => {
       const token = localStorage.getItem('token');
       if (!token) return alert('Please login to apply.');
 
-      const response = await fetch('http://localhost:5000/api/applications', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/applications', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

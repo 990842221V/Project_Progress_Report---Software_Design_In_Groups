@@ -24,10 +24,10 @@ const Settings = () => {
         const token = localStorage.getItem('token');
         if (!token) return;
         const [settingsRes, campusRes] = await Promise.all([
-          fetch('http://localhost:5000/api/settings', {
+          fetch('https://interngo-backend-70jc.onrender.com/api/settings', {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          fetch('http://localhost:5000/api/admin/campus', {
+          fetch('https://interngo-backend-70jc.onrender.com/api/admin/campus', {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);
@@ -58,7 +58,7 @@ const Settings = () => {
     try {
       setSavingCampus(true);
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/admin/campus', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/admin/campus', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -84,7 +84,7 @@ const Settings = () => {
     try {
       setSaving(true);
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/auth/change-password', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/auth/change-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -110,7 +110,7 @@ const Settings = () => {
     try {
       setSavingPrefs(true);
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/settings', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/settings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

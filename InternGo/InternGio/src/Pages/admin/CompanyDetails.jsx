@@ -20,7 +20,7 @@ const CompanyDetails = () => {
       setLoading(true);
       setError('');
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/admin/companies/${id}`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/admin/companies/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const json = await res.json();

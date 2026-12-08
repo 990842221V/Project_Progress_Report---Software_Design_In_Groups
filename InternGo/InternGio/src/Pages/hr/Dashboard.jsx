@@ -34,13 +34,13 @@ const Dashboard = () => {
       const user = userStr ? JSON.parse(userStr) : null;
 
       const [jobsResponse, appsResponse, notifResponse] = await Promise.all([
-        fetch('http://localhost:5000/api/internships', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/internships', {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch('http://localhost:5000/api/applications/hr', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/applications/hr', {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch('http://localhost:5000/api/notifications', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/notifications', {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);
@@ -104,7 +104,7 @@ const Dashboard = () => {
   const handleMarkAllRead = async () => {
     try {
       const token = localStorage.getItem('token');
-      await fetch('http://localhost:5000/api/notifications/read-all', {
+      await fetch('https://interngo-backend-70jc.onrender.com/api/notifications/read-all', {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -118,7 +118,7 @@ const Dashboard = () => {
     try {
       const token = localStorage.getItem('token');
       if (!notif.isRead) {
-        await fetch(`http://localhost:5000/api/notifications/${notif.id}/read`, {
+        await fetch(`https://interngo-backend-70jc.onrender.com/api/notifications/${notif.id}/read`, {
           method: 'PUT',
           headers: { Authorization: `Bearer ${token}` }
         });

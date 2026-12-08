@@ -28,7 +28,7 @@ exports.uploadLogo = async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
     
-    const logoUrl = `http://localhost:5000/uploads/${req.file.filename}`;
+    const logoUrl = `https://interngo-backend-70jc.onrender.com/uploads/${req.file.filename}`;
     res.json({ logoUrl });
   } catch (error) {
     console.error("Error uploading logo:", error);

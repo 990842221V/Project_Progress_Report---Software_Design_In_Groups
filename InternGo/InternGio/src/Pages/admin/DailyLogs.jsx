@@ -26,7 +26,7 @@ const DailyLogs = () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/daily-logs/admin', {
+      const res = await fetch('https://interngo-backend-70jc.onrender.com/api/daily-logs/admin', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -53,7 +53,7 @@ const DailyLogs = () => {
     try {
       setSavingLogId(logId);
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/daily-logs/admin/${logId}/feedback`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/daily-logs/admin/${logId}/feedback`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

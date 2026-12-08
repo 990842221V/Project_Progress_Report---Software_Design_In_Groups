@@ -24,7 +24,7 @@ const ManageInternships = () => {
       const user = userStr ? JSON.parse(userStr) : null;
       if (!token || !user) return;
 
-      const response = await fetch('http://localhost:5000/api/internships', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/internships', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -71,7 +71,7 @@ const ManageInternships = () => {
     try {
       const token = localStorage.getItem('token');
       const nextActive = !internship.isActive;
-      const res = await fetch(`http://localhost:5000/api/internships/${internship.id}`, {
+      const res = await fetch(`https://interngo-backend-70jc.onrender.com/api/internships/${internship.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -96,7 +96,7 @@ const ManageInternships = () => {
     if (!window.confirm('Are you sure you want to delete this internship? This action cannot be undone.')) return;
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/internships/${id}`, {
+      const response = await fetch(`https://interngo-backend-70jc.onrender.com/api/internships/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

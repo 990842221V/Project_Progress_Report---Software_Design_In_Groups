@@ -23,7 +23,7 @@ const Documents = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch('http://localhost:5000/api/profile/documents', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/profile/documents', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -76,7 +76,7 @@ const Documents = () => {
       const formData = new FormData();
       formData.append('document', file, modifiedName);
 
-      const response = await fetch('http://localhost:5000/api/profile/upload', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/profile/upload', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: formData
@@ -100,7 +100,7 @@ const Documents = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/profile/documents/${id}`, {
+      const response = await fetch(`https://interngo-backend-70jc.onrender.com/api/profile/documents/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

@@ -57,10 +57,10 @@ const Profile = () => {
       }));
 
       const [response, uniRes] = await Promise.all([
-        fetch('http://localhost:5000/api/profile', {
+        fetch('https://interngo-backend-70jc.onrender.com/api/profile', {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch('http://localhost:5000/api/profile/universities')
+        fetch('https://interngo-backend-70jc.onrender.com/api/profile/universities')
       ]);
 
       if (uniRes.ok) {
@@ -127,7 +127,7 @@ const Profile = () => {
       const formData = new FormData();
       formData.append('avatar', file);
 
-      const response = await fetch('http://localhost:5000/api/profile/avatar', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/profile/avatar', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: formData
@@ -195,7 +195,7 @@ const Profile = () => {
         education: profile.education
       };
 
-      const response = await fetch('http://localhost:5000/api/profile/update', {
+      const response = await fetch('https://interngo-backend-70jc.onrender.com/api/profile/update', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
