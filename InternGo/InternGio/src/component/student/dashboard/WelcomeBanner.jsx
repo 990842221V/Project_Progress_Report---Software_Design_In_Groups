@@ -16,8 +16,9 @@ const WelcomeBanner = ({ userName = "Student", pendingCount = 0 }) => {
           </p>
         </div>
         <Button 
+          variant="light"
           onClick={() => navigate('/student/internship-search')}
-          className="mt-4 md:mt-0 bg-white text-primary hover:bg-gray-100 border-none"
+          className="mt-4 md:mt-0 border-none"
           icon={<FaSearch />}
         >
           Find Internships

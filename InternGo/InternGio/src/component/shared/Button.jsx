@@ -6,6 +6,7 @@ const Button = ({ children, variant = 'primary', size = 'medium', className = ''
   const variants = {
     primary: 'bg-primary text-white hover:bg-accent',
     secondary: 'bg-secondary text-white hover:bg-accent',
+    light: 'bg-white text-primary hover:bg-gray-100',
     outline: 'border border-primary text-primary hover:bg-blue-50',
     danger: 'border border-red-500 text-red-500 hover:bg-red-50',
     ghost: 'border border-gray-300 text-gray-700 hover:bg-gray-50',
